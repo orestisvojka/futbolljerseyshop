@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | Tirana Sports Club</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <h1>TIRANA SPORTS CLUB</h1>
+            </div>
+            <div class="loading-spinner"></div>
+            <p>Loading your cart...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h1>TIRANA SPORTS CLUB</h1>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#collection">Collection</a></li>
+                        <li><a href="index.html#about">Our Story</a></li>
+                        <li><a href="cart.html" class="cart-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                            <span id="cart-count">0</span>
+                        </a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <div class="container">
+            <h2 class="section-title">Your Cart</h2>
+            
+            <div class="cart-content">
+                <div class="cart-items" id="cart-items">
+                    <!-- Cart items will be dynamically loaded here -->
+                </div>
+                
+                <div class="cart-summary">
+                    <div class="summary-card">
+                        <h3>Order Summary</h3>
+                        <div class="summary-line">
+                            <span>Subtotal</span>
+                            <span id="subtotal">0 ALL</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Shipping</span>
+                            <span id="shipping">500 ALL</span>
+                        </div>
+                        <div class="summary-line total">
+                            <span>Total</span>
+                            <span id="total">0 ALL</span>
+                        </div>
+                        <a href="checkout.html" class="btn btn-primary btn-full" id="checkout-btn">
+                            Proceed to Checkout
+                        </a>
+                        <a href="index.html" class="btn btn-secondary btn-full">
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tirana Sports Club</h3>
+                    <p>Premium sports lifestyle for Albania's true fans. Where performance meets passion.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Rruga Durrësit, Tirana</p>
+                    <p>info@tiranasports.al</p>
+                    <p>+355 4X XXX XXXX</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <p>Instagram @tiranasports</p>
+                    <p>Facebook /tiranasportsclub</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Tirana Sports Club. For the love of sport and Albania.</p>
+                <p class="credit">Made by QuolyTech</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.getElementById('loading-screen').style.display = 'none';
+                updateCartDisplay();
+                updateCartCount();
+            }, 1000);
+        });
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cart-items');
+            const cart = getCart();
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <h3>Your cart is empty</h3>
+                        <p>Add some Tirana Sports Club gear to get started</p>
+                        <a href="index.html" class="btn btn-primary">Shop Collection</a>
+                    </div>
+                `;
+                document.getElementById('checkout-btn').style.display = 'none';
+                return;
+            }
+
+            cartItems.innerHTML = '';
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const product = getProductById(item.id);
+                const itemTotal = product.price * item.quantity;
+                subtotal += itemTotal;
+
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-image">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.src='assets/images/placeholder.jpg'">
+                    </div>
+                    <div class="cart-item-details">
+                        <h3 class="cart-item-name">${product.name}</h3>
+                        <p class="cart-item-description">${product.description}</p>
+                        <div class="cart-item-price">${product.price} ALL</div>
+                    </div>
+                    <div class="cart-item-controls">
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                        </div>
+                        <div class="cart-item-total">${itemTotal} ALL</div>
+                        <button class="btn-remove" onclick="removeFromCart(${item.id})">Remove</button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+
+            const shipping = 500;
+            const total = subtotal + shipping;
+
+            document.getElementById('subtotal').textContent = `${subtotal} ALL`;
+            document.getElementById('shipping').textContent = `${shipping} ALL`;
+            document.getElementById('total').textContent = `${total} ALL`;
+        }
+
+        function updateQuantity(productId, newQuantity) {
+            if (newQuantity < 1) {
+                removeFromCart(productId);
+                return;
+            }
+            updateCartItemQuantity(productId, newQuantity);
+            updateCartDisplay();
+            updateCartCount();
+        }
+    </script>
+</body>
+</html>

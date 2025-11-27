@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tirana Sports Club | Premium Sports Lifestyle</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <h1>TIRANA SPORTS CLUB</h1>
+            </div>
+            <div class="loading-spinner"></div>
+            <p>Loading premium sports lifestyle...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h1>TIRANA SPORTS CLUB</h1>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#collection">Collection</a></li>
+                        <li><a href="#about">Our Story</a></li>
+                        <li><a href="cart.html" class="cart-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                            <span id="cart-count">0</span>
+                        </a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">Sport as Lifestyle</h2>
+                <p class="hero-subtitle">Premium Albanian sports apparel where performance meets streetwear elegance</p>
+                <a href="#collection" class="btn btn-primary">Explore Collection</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Story -->
+    <section id="about" class="brand-story">
+        <div class="container">
+            <div class="story-content">
+                <div class="story-text">
+                    <h2>For True Fans, For Albania</h2>
+                    <p>Tirana Sports Club was born from the passion of Albanian athletes and the vibrant energy of Tirana's streets. We believe sport is not just about training—it's a way of life that combines discipline, ambition, and style.</p>
+                    <p>Every piece in our collection is designed for those who carry their passion from the field to the city, blending premium performance with authentic Albanian identity.</p>
+                    <div class="story-stats">
+                        <div class="stat">
+                            <div class="stat-number">2018</div>
+                            <div class="stat-label">Founded in Tirana</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">10K+</div>
+                            <div class="stat-label">Community Members</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Albanian Spirit</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-image">
+                    <div class="image-placeholder">
+                        <span>Tirana Inspired Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section id="collection" class="products-section">
+        <div class="container">
+            <h2 class="section-title">The Collection</h2>
+            <p class="section-subtitle">Premium sportswear designed for the Albanian athlete in everyone</p>
+            
+            <div class="collection-filters">
+                <button class="filter-btn active" data-filter="all">All Products</button>
+                <button class="filter-btn" data-filter="jersey">Matchwear</button>
+                <button class="filter-btn" data-filter="training">Training</button>
+                <button class="filter-btn" data-filter="lifestyle">Lifestyle</button>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="community-section">
+        <div class="container">
+            <div class="community-content">
+                <h2>Join Our Club</h2>
+                <p>Be part of Albania's fastest growing sports community. Share your journey, connect with fellow athletes, and represent Tirana wherever you go.</p>
+                <div class="community-features">
+                    <div class="feature">
+                        <div class="feature-icon">🏆</div>
+                        <h3>Exclusive Events</h3>
+                        <p>Member-only training sessions and community events</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">👕</div>
+                        <h3>Early Access</h3>
+                        <p>Be the first to get new collections and limited editions</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🤝</div>
+                        <h3>Community Support</h3>
+                        <p>Connect with athletes and fans across Albania</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tirana Sports Club</h3>
+                    <p>Premium sports lifestyle for Albania's true fans. Where performance meets passion.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Rruga Durrësit, Tirana</p>
+                    <p>info@tiranasports.al</p>
+                    <p>+355 4X XXX XXXX</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <p>Instagram @tiranasports</p>
+                    <p>Facebook /tiranasportsclub</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Tirana Sports Club. For the love of sport and Albania.</p>
+                <p class="credit">Made by QuolyTech</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show loading screen
+            setTimeout(() => {
+                document.getElementById('loading-screen').style.display = 'none';
+                loadProducts();
+                updateCartCount();
+                setupFilters();
+            }, 1500);
+        });
+
+        function loadProducts(filter = 'all') {
+            const productsGrid = document.getElementById('products-grid');
+            productsGrid.innerHTML = '';
+
+            const filteredProducts = filter === 'all' 
+                ? products 
+                : products.filter(product => product.category === filter);
+
+            if (filteredProducts.length === 0) {
+                productsGrid.innerHTML = '<p class="no-products">No products found in this category.</p>';
+                return;
+            }
+
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.src='assets/images/placeholder.jpg'">
+                        ${product.badge ? `<span class="product-badge ${product.badge.type}">${product.badge.text}</span>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">${product.price} ALL</div>
+                        <button class="btn btn-add-cart" onclick="addToCart(${product.id})">
+                            Add to Cart
+                        </button>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        function setupFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    // Load products with filter
+                    loadProducts(this.dataset.filter);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
